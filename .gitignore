@@ -1,4 +1,5 @@
 # WordPress exports: contain user emails and password hashes
+/.backups/
 *.wpress
 WordPress.*.xml
 *.xml.bak
