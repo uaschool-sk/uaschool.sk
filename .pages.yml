@@ -14,7 +14,8 @@ content:
     label: Новини
     type: collection
     path: content/news
-    filename: '/{fields.slug}/index.md'
+    # Dated folders sort by date. {year}-{month}-{day} is the day the post is created.
+    filename: '/{year}-{month}-{day}-{fields.slug}/index.md'
     exclude: [_index.md]
     view:
       fields: [title, date, draft]

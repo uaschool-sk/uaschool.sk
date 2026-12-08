@@ -17,10 +17,11 @@ resizes every photo. Later builds reuse `resources/_gen/` and take a second or t
 
 ## Add a news post in git
 
-1. Create a folder `content/news/<slug>/`. The slug uses Latin letters, digits and
-   hyphens only, for example `rizdviane-sviato-2025`.
+1. Create a folder `content/news/<date>-<slug>/`, for example
+   `content/news/2025-12-14-rizdviane-sviato-2025/`. The date prefix keeps the
+   folders in date order. The slug uses Latin letters, digits and hyphens only.
 2. Put the photos in that folder.
-3. Create `content/news/<slug>/index.md`:
+3. Create `index.md` in that folder:
 
    ```markdown
    ---
@@ -39,7 +40,8 @@ resizes every photo. Later builds reuse `resources/_gen/` and take a second or t
    Text of the post in Markdown.
    ```
 
-The post appears at `/2025/12/14/rizdviane-sviato-2025/`. Add `draft: true` to
+The post appears at `/2025/12/14/rizdviane-sviato-2025/`. The address comes from
+`date` and `slug`, not from the folder name. Add `draft: true` to
 keep it off the site. Photos in `gallery` show as a grid after the text. To put
 the grid in the middle of the text instead, write `{{< gallery >}}` on its own
 line where it should go.
@@ -55,7 +57,7 @@ new post starts as a draft: untick "Чернетка" to publish it. Photos uplo
 there go to `assets/uploads/`.
 
 Two pages put a shortcode in the middle of their text:
-`content/news/osvita-pid-chas-viiny/` (`{{< gallery >}}`) and
+`content/news/2022-08-20-osvita-pid-chas-viiny/` (`{{< gallery >}}`) and
 `content/projects/ukrainian-school-in-evacuation/` (`{{< post-list >}}`).
 Edit these in git, because the Pages CMS text editor may escape the shortcode.
 
