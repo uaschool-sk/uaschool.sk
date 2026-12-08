@@ -72,4 +72,10 @@ https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pag
 
 1. Open a few old addresses from `docs/url-map.md`. Each should land on its new page.
 2. Open https://uaschool.sk/feed/ and https://uaschool.sk/index.xml.
-3. Download a full backup of the old hosting, then cancel it.
+3. Download a full backup of the old hosting.
+4. Cancel only the web hosting. webhouse.sk also runs email for the domain
+   (the MX records point to `mx1` to `mx6.webhouse.sk`) and probably its DNS.
+   Before you cancel, ask webhouse.sk what the WordPress plan includes, and keep
+   the domain, DNS and mail.
+5. Ask webhouse.sk to remove the wildcard record `*.uaschool.sk`. It points to
+   `web203.webhouse.sk`, which stops serving once the hosting ends.
