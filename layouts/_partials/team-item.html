@@ -1,0 +1,11 @@
+<div class="team-item">
+  <a href="{{ .RelPermalink }}">
+    {{- with .Params.image }}
+    {{ partial "img.html" (dict "page" $ "src" . "alt" "" "crop" "300x400" "sizes" "(max-width: 600px) 100vw, 300px") }}
+    {{- end }}
+    <div class="team-author-details{{ if not .Params.image }} team-no-img{{ end }}">
+      <h3 class="team-name">{{ .Title }}</h3>
+      <div class="team-details">{{ .Params.summary }}</div>
+    </div>
+  </a>
+</div>

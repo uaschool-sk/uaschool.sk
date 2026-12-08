@@ -1,0 +1,9 @@
+{{- /* Markdown images: ![alt](photo.jpg "caption") */ -}}
+{{- if strings.HasPrefix .Destination "http" -}}
+<img src="{{ .Destination }}" alt="{{ .PlainText }}" loading="lazy">
+{{- else -}}
+<figure class="content-image">
+  {{ partial "img.html" (dict "page" .Page "src" .Destination "alt" .PlainText) }}
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+{{- end -}}

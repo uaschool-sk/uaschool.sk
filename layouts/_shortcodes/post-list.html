@@ -1,0 +1,12 @@
+{{- /* Lists the posts of one category: {{< post-list category="slug" >}} */ -}}
+{{- $term := site.GetPage (printf "/categories/%s" (.Get "category")) -}}
+{{- with $term }}
+<ul class="post-list">
+  {{- range .Pages.ByDate.Reverse }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+  </li>
+  {{- end }}
+</ul>
+{{- end }}

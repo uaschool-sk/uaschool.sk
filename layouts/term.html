@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="container content-area">
+  {{- $pager := .Paginate .Pages }}
+  {{- if $pager.Pages }}
+  <div class="grid grid-3">
+    {{ range $pager.Pages }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  {{ partial "pager.html" $pager }}
+  {{- else }}
+  <p>Тут поки немає записів.</p>
+  {{- end }}
+</div>
+{{ end }}

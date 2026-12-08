@@ -1,0 +1,250 @@
+# Pages CMS configuration: https://pagescms.org/docs/configuration/
+# Editors sign in at https://app.pagescms.org and every save is a commit to main.
+
+media:
+  - name: images
+    label: Фото
+    input: assets/uploads
+    output: /uploads
+    categories: [image]
+    rename: safe
+
+content:
+  - name: news
+    label: Новини
+    type: collection
+    path: content/news
+    filename: '/{fields.slug}/index.md'
+    exclude: [_index.md]
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: slug
+        label: Адреса (латиницею)
+        description: Латинські літери, цифри та дефіси, наприклад vypusknyi-2025. Адреса буде /РРРР/ММ/ДД/адреса/.
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Лише малі латинські літери, цифри та дефіси
+      - name: date
+        label: Дата
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+      - name: draft
+        label: Чернетка (не показувати на сайті)
+        type: boolean
+        default: true
+      - name: summary
+        label: Короткий опис для списку новин
+        type: text
+      - name: description
+        label: Опис для пошукових систем
+        type: text
+      - name: image
+        label: Головне фото
+        type: image
+      - name: imageAlt
+        label: Що на головному фото
+        type: string
+      - name: categories
+        label: Рубрики
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: general, label: Загальне }
+            - { value: ukrainian-school-in-evacuation, label: Українська школа в евакуації }
+            - { value: early-learning-group, label: Дошкільнятко }
+      - name: tags
+        label: Мітки (латиницею)
+        type: string
+        list: true
+      - name: gallery
+        label: Галерея
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Фото
+            type: image
+            required: true
+          - name: caption
+            label: Підпис
+            type: string
+          - name: alt
+            label: Що на фото
+            type: string
+      - name: aliases
+        label: Старі адреси (переадресація)
+        type: string
+        list: true
+        hidden: true
+      - name: body
+        label: Текст
+        type: rich-text
+
+  - name: projects
+    label: Проєкти
+    type: collection
+    path: content/projects
+    filename: '/{fields.slug}/index.md'
+    exclude: [_index.md]
+    view:
+      fields: [title, weight]
+      primary: title
+      default:
+        sort: weight
+        order: asc
+    fields: &page_fields
+      - name: title
+        label: Назва
+        type: string
+        required: true
+      - name: slug
+        label: Адреса (латиницею)
+        description: Потрібна лише для нової сторінки. Латинські літери, цифри та дефіси.
+        type: string
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Лише малі латинські літери, цифри та дефіси
+      - name: weight
+        label: Порядок у списку
+        type: number
+      - name: summary
+        label: Короткий опис
+        type: text
+      - name: description
+        label: Опис для пошукових систем
+        type: text
+      - name: image
+        label: Фото
+        type: image
+      - name: imageAlt
+        label: Що на фото
+        type: string
+      - name: gallery
+        label: Галерея
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {caption}'
+        fields:
+          - name: image
+            label: Фото
+            type: image
+            required: true
+          - name: caption
+            label: Підпис
+            type: string
+          - name: alt
+            label: Що на фото
+            type: string
+      - name: aliases
+        label: Старі адреси (переадресація)
+        type: string
+        list: true
+        hidden: true
+      - name: body
+        label: Текст
+        type: rich-text
+
+  - name: team
+    label: Команда
+    type: collection
+    path: content/team
+    filename: '/{fields.slug}/index.md'
+    exclude: [_index.md]
+    view:
+      fields: [title, weight]
+      primary: title
+      default:
+        sort: weight
+        order: asc
+    fields: *page_fields
+
+  - name: testimonials
+    label: Відгуки
+    type: collection
+    path: content/testimonials
+    filename: '/{fields.slug}/index.md'
+    exclude: [_index.md]
+    view:
+      fields: [title, weight]
+      primary: title
+      default:
+        sort: weight
+        order: asc
+    fields: *page_fields
+
+  - name: home
+    label: Головна сторінка
+    type: file
+    path: content/_index.md
+    fields:
+      - name: title
+        type: string
+        hidden: true
+      - name: description
+        label: Опис сайту
+        type: text
+      - name: slides
+        label: Слайди (шлях до сторінки, наприклад projects/urban-club)
+        type: string
+        list: true
+      - name: welcome
+        label: Блок «Слово від директорки» (шлях до сторінки)
+        type: string
+      - name: projects
+        label: Проєкти на головній
+        type: string
+        list: true
+      - name: team
+        label: Вчителі на головній
+        type: string
+        list: true
+      - name: testimonials
+        label: Відгуки на головній
+        type: string
+        list: true
+      - name: testimonialsBackground
+        type: string
+        hidden: true
+      - name: newsCount
+        label: Скільки новин показувати
+        type: number
+
+  - name: director
+    label: Слово від директорки
+    type: file
+    path: content/message-from-director/index.md
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+      - name: image
+        label: Фото
+        type: image
+      - name: aliases
+        type: string
+        list: true
+        hidden: true
+      - name: body
+        label: Текст
+        type: rich-text

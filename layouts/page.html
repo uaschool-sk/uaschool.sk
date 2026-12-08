@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="container content-area">
+  <article class="entry">
+    {{- with .Params.image }}
+    <figure class="post-thumb">
+      {{ partial "img.html" (dict "page" $ "src" . "alt" ($.Params.imageAlt | default "") "eager" true) }}
+    </figure>
+    {{- end }}
+    {{- if eq .Section "news" }}
+    <p class="entry-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+      {{- range .GetTerms "categories" }} · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    </p>
+    {{- end }}
+    <div class="entry-content">
+      {{ .Content }}
+      {{- /* Show the gallery after the text unless the text places it. */}}
+      {{- if not (strings.Contains .RawContent "{{< gallery") }}{{ partial "gallery.html" . }}{{ end }}
+    </div>
+    {{- with .GetTerms "tags" }}
+    <p class="tags-links">Мітки:
+      {{- range $i, $t := . }}{{ if $i }},{{ end }} <a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+    </p>
+    {{- end }}
+  </article>
+  {{- if eq .Section "news" }}
+  <nav class="post-navigation" aria-label="Інші новини">
+    {{ with .PrevInSection }}<a class="nav-next" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a class="nav-previous" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+  {{- end }}
+</div>
+{{ end }}

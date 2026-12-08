@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="container content-area">
+  {{ with .Content }}<div class="entry-content">{{ . }}</div>{{ end }}
+  {{- if eq .Section "team" }}
+  <div class="grid grid-4">
+    {{ range .Pages }}{{ partial "team-item.html" . }}{{ end }}
+  </div>
+  {{- else if eq .Section "testimonials" }}
+  <div class="testimonial-list">
+    {{ range .Pages }}{{ partial "testimonial-item.html" . }}{{ end }}
+  </div>
+  {{- else }}
+  {{- $pager := .Paginate .Pages }}
+  <div class="grid grid-3">
+    {{ range $pager.Pages }}{{ partial "card.html" . }}{{ end }}
+  </div>
+  {{ partial "pager.html" $pager }}
+  {{- end }}
+</div>
+{{ end }}

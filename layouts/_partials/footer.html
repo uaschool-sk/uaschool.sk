@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="container footer-columns">
+    <section>
+      <h3 class="widget-title">Корисні посилання</h3>
+      <div class="line"><span></span></div>
+      <ul>
+        {{- range site.Params.links }}
+        <li><a href="{{ .url }}" rel="noopener">{{ .name }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+    <section>
+      <h3 class="widget-title">Контакти</h3>
+      <div class="line"><span></span></div>
+      <ul>
+        {{ with site.Params.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        {{ with site.Params.phone }}<li><a href="tel:{{ replace . " " "" }}">{{ . }}</a></li>{{ end }}
+      </ul>
+    </section>
+  </div>
+  <div class="copy-right">
+    <div class="container copy-right-inner">
+      {{ partial "socials.html" . }}
+      <p>{{ site.Params.footerText }}</p>
+      <a class="up" href="#" aria-label="Нагору">↑</a>
+    </div>
+  </div>
+</footer>

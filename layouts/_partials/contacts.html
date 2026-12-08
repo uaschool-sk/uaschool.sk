@@ -1,0 +1,11 @@
+<div class="contacts">
+  <p>Напишіть нам листа, і ми відповімо якнайшвидше.</p>
+  <p><a class="btn btn-big" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+  {{ with site.Params.phone }}<p>Телефон: <a href="tel:{{ replace . " " "" }}">{{ . }}</a></p>{{ end }}
+  <p>Новини школи також публікуємо тут:</p>
+  <ul>
+    {{- range site.Params.links }}
+    <li><a href="{{ .url }}" rel="noopener">{{ .name }}</a></li>
+    {{- end }}
+  </ul>
+</div>

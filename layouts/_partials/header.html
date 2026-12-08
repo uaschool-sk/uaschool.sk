@@ -1,0 +1,42 @@
+<header class="site-header">
+  <div class="top-header">
+    <div class="container top-header-inner">
+      <div class="top-contacts">
+        {{ with site.Params.phone }}<a href="tel:{{ replace . " " "" }}">{{ . }}</a>{{ end }}
+        {{ with site.Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+      </div>
+      <div class="top-actions">
+        {{ partial "socials.html" . }}
+        <a class="read-more" href="/contact/">Зв'язатися</a>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar" aria-label="Головне меню">
+    <div class="container navbar-inner">
+      <div class="branding">
+        <p class="site-title"><a href="/" rel="home">{{ site.Title }}</a></p>
+        <p class="site-description">{{ site.Params.description }}</p>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="menu" class="menu">
+        {{- $menu := cond .IsHome site.Menus.home site.Menus.main }}
+        {{- range $menu }}
+        <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent .Menu . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+      <script>
+        (function () {
+          var b = document.querySelector(".menu-toggle"), m = document.getElementById("menu");
+          document.documentElement.classList.add("js");
+          b.addEventListener("click", function () {
+            var open = b.getAttribute("aria-expanded") === "true";
+            b.setAttribute("aria-expanded", String(!open));
+            m.classList.toggle("open", !open);
+          });
+        })();
+      </script>
+    </div>
+  </nav>
+</header>

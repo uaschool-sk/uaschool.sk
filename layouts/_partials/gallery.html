@@ -1,0 +1,19 @@
+{{- /* Thumbnail grid for the page's `gallery` list. Clicks open PhotoSwipe. */ -}}
+{{- $page := . -}}
+{{- with .Params.gallery }}
+<div class="gallery" data-gallery>
+  {{- range . }}
+  {{- $img := partial "resource.html" (dict "page" $page "src" .image) }}
+  {{- if $img }}
+  {{- $big := $img.Resize "2048x webp" }}
+  {{- if lt $img.Width 2048 }}{{ $big = $img.Resize (printf "%dx webp" $img.Width) }}{{ end }}
+  <figure>
+    <a href="{{ $big.RelPermalink }}" data-pswp-width="{{ $big.Width }}" data-pswp-height="{{ $big.Height }}">
+      {{ partial "img.html" (dict "page" $page "src" .image "alt" (.alt | default .caption) "crop" "300x300" "sizes" "(max-width: 600px) 50vw, 300px") }}
+    </a>
+    {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+  </figure>
+  {{- end }}
+  {{- end }}
+</div>
+{{- end }}

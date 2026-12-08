@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "page-title.html" . }}
+<div class="container content-area">
+  <ul class="post-list">
+    {{- range .Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span>({{ len .Pages }})</span></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

@@ -1,0 +1,36 @@
+{{- /*
+  Responsive <img> with WebP sizes made at build time.
+  Arguments: page, src, alt; optional: sizes, class, crop ("400x400"), eager.
+*/ -}}
+{{- $img := partial "resource.html" (dict "page" .page "src" .src) -}}
+{{- $sizes := .sizes | default "(max-width: 900px) 100vw, 900px" -}}
+{{- if $img -}}
+  {{- $srcset := slice -}}
+  {{- $fallback := "" -}}
+  {{- if .crop -}}
+    {{- $w := int (index (split .crop "x") 0) -}}
+    {{- $h := int (index (split .crop "x") 1) -}}
+    {{- range slice 1 2 -}}
+      {{- $r := $img.Fill (printf "%dx%d webp" (mul $w .) (mul $h .)) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+      {{- if not $fallback }}{{ $fallback = $r }}{{ end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- range slice 480 960 1600 -}}
+      {{- if le . $img.Width -}}
+        {{- $r := $img.Resize (printf "%dx webp" .) -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+        {{- $fallback = $r -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $fallback -}}
+      {{- $fallback = $img.Resize (printf "%dx webp" $img.Width) -}}
+      {{- $srcset = slice (printf "%s %dw" $fallback.RelPermalink $fallback.Width) -}}
+    {{- end -}}
+  {{- end -}}
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}"
+    width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ .alt }}"
+    {{- with .class }} class="{{ . }}"{{ end }}{{ if not .eager }} loading="lazy"{{ end }} decoding="async">
+{{- else -}}
+  {{- warnf "image %q not found for %s" .src .page.File.Path -}}
+{{- end -}}

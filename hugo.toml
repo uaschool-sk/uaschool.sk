@@ -1,0 +1,122 @@
+baseURL = "https://uaschool.sk/"
+locale = "uk"
+defaultContentLanguage = "uk"
+title = "Українська школа в Братиславі"
+timeZone = "Europe/Bratislava"
+enableRobotsTXT = true
+# Old WordPress addresses keep working through `aliases` in each page.
+disableAliases = false
+
+# Publish only the resized WebP copies of photos, not the 2560 px originals.
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+# Posts keep the WordPress address shape /YYYY/MM/DD/slug/.
+[permalinks.page]
+  news = "/:year/:month/:day/:slug/"
+[permalinks.section]
+  news = "/blog/"
+[permalinks.taxonomy]
+  categories = "/category/"
+  tags = "/tag/"
+[permalinks.term]
+  categories = "/category/:contentbasename/"
+  tags = "/tag/:contentbasename/"
+
+# The RSS feed is at /index.xml. Old subscribers use /feed/, and GitHub
+# Pages only serves index.html for a folder, so the same feed is also
+# written to /feed/index.html.
+[outputFormats.feed]
+  mediaType = "text/html"
+  baseName = "index"
+  path = "feed"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "feed"]
+  section = ["html", "rss"]
+  taxonomy = ["html"]
+  term = ["html", "rss"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.goldmark.parser]
+  # Lets an image on its own line render as <figure> with a caption.
+  wrapStandAloneImageWithinParagraph = false
+[markup.goldmark.extensions.typographer]
+  # Keep straight quotes and hyphens as the authors typed them.
+  disable = true
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 80
+
+[params]
+  description = "Недільна українська школа в Братиславі, Словаччина"
+  phone = "+421 919 205 461"
+  email = "info@uaschool.sk"
+  footerText = "Разом з вами з 2020 року!"
+  facebookPage = "https://www.facebook.com/%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%B0-%D1%88%D0%BA%D0%BE%D0%BB%D0%B0-%D0%B2-%D0%91%D1%80%D0%B0%D1%82%D0%B8%D1%81%D0%BB%D0%B0%D0%B2%D1%96-576521599661777"
+  youtube = "https://youtube.com/channel/UCgW0_UNiYu72SCvv7RC1YBA"
+
+  # Links in the footer and on the contact page.
+  [[params.links]]
+    name = "Група УШБ на Facebook"
+    url = "https://www.facebook.com/groups/UkrainianSchoolBratislava"
+  [[params.links]]
+    name = "Телеграм-канал «Українці в Словаччині»"
+    url = "https://t.me/ukrajincivsk"
+
+# Menu on the home page: anchors to its sections.
+[[menus.home]]
+  name = "Проєкти"
+  url = "/#projects"
+  weight = 1
+[[menus.home]]
+  name = "Вчителі"
+  url = "/#team"
+  weight = 2
+[[menus.home]]
+  name = "Відгуки"
+  url = "/#testimonials"
+  weight = 3
+[[menus.home]]
+  name = "Новини"
+  url = "/#blog"
+  weight = 4
+[[menus.home]]
+  name = "Галерея"
+  url = "/gallery/"
+  weight = 5
+
+# Menu on every other page.
+[[menus.main]]
+  name = "Головна"
+  url = "/"
+  weight = 1
+[[menus.main]]
+  name = "Новини"
+  url = "/blog/"
+  weight = 2
+[[menus.main]]
+  name = "Проєкти"
+  url = "/projects/"
+  weight = 3
+[[menus.main]]
+  name = "Галерея"
+  url = "/gallery/"
+  weight = 4
+[[menus.main]]
+  name = "Зв'язок"
+  url = "/contact/"
+  weight = 5

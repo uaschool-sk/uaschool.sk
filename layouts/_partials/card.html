@@ -1,0 +1,16 @@
+{{- /* One project or news item in a grid: picture, title, summary, button. */ -}}
+<article class="card">
+  {{- with .Params.image }}
+  <a class="card-img" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{ partial "img.html" (dict "page" $ "src" . "alt" "" "crop" "640x480" "sizes" "(max-width: 900px) 100vw, 380px") }}
+  </a>
+  {{- end }}
+  <div class="card-body">
+    {{- if eq .Section "news" }}
+    <time class="card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
+    {{- end }}
+    <h3 class="entry-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Summary | plainify | truncate 220 }}</p>
+    <a class="btn" href="{{ .RelPermalink }}">Детальніше</a>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+{{- /*
+  Find an image by the path written in front matter or Markdown.
+  Migrated photos sit next to the page (page bundle). Photos uploaded through
+  Pages CMS sit in assets/uploads/ and are written as /uploads/name.jpg.
+  Returns the image resource, or nothing if the file is missing.
+*/ -}}
+{{- $src := .src -}}
+{{- $r := "" -}}
+{{- with .page.Resources.Get $src -}}
+  {{- $r = . -}}
+{{- else -}}
+  {{- with resources.Get (strings.TrimPrefix "/" $src) -}}
+    {{- $r = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $r -}}

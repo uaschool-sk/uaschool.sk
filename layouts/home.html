@@ -1,0 +1,101 @@
+{{- /*
+  Home page. The lists of pages for each section are set in
+  content/_index.md (slides, welcome, projects, team, testimonials).
+*/ -}}
+{{ define "main" }}
+{{- $p := .Params }}
+
+{{- with $p.slides }}
+<section class="slider" data-slider aria-roledescription="carousel" aria-label="Головне">
+  {{- range $i, $path := . }}
+  {{- with site.GetPage $path }}
+  {{- $slide := . }}
+  <div class="slide{{ if eq $i 0 }} active{{ end }}" aria-roledescription="slide">
+    {{- with .Params.image }}
+    {{ partial "img.html" (dict "page" $slide "src" . "alt" "" "class" "slide-img" "sizes" "100vw" "eager" (eq $i 0)) }}
+    {{- end }}
+    <div class="slider-content container">
+      <div class="banner-title">{{ .Title }}</div>
+      <p class="image-slider-caption">{{ .Params.summary }}</p>
+      <a class="btn banner-btn" href="{{ .RelPermalink }}">Детальніше</a>
+    </div>
+  </div>
+  {{- end }}
+  {{- end }}
+  {{- if gt (len .) 1 }}
+  <button class="slider-prev" type="button" aria-label="Попередній слайд">‹</button>
+  <button class="slider-next" type="button" aria-label="Наступний слайд">›</button>
+  {{- end }}
+</section>
+{{- end }}
+
+{{- with site.GetPage $p.welcome }}
+{{- $w := . }}
+<section id="welcome-word" class="acme-featured-image">
+  <div class="container featured-inner">
+    <div class="col-image">
+      {{ with .Params.image }}{{ partial "img.html" (dict "page" $w "src" . "alt" "" "sizes" "(max-width: 900px) 100vw, 560px") }}{{ end }}
+    </div>
+    <div class="col-details">
+      <h2 class="widget-title">{{ .Title }}</h2>
+      <div class="line line-left"><span></span></div>
+      <div class="entry-content">{{ .Content }}</div>
+      <p><a class="btn" href="{{ .RelPermalink }}">Детальніше</a></p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.projects }}
+<section id="projects" class="acme-widgets">
+  <div class="container">
+    {{ partial "section-title.html" "Проєкти" }}
+    <div class="grid grid-3">
+      {{ range . }}{{ with site.GetPage . }}{{ partial "card.html" . }}{{ end }}{{ end }}
+    </div>
+    <p class="section-more"><a class="btn" href="/projects/">Усі проєкти</a></p>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.team }}
+<section id="team" class="acme-widgets">
+  <div class="container">
+    {{ partial "section-title.html" "Наша команда" }}
+    <div class="grid grid-4">
+      {{ range . }}{{ with site.GetPage . }}{{ partial "team-item.html" . }}{{ end }}{{ end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.testimonials }}
+{{- $bg := "" }}
+{{- with $.Resources.Get $p.testimonialsBackground }}{{ $bg = .Resize "1920x webp q70" }}{{ end }}
+<section id="testimonials" class="acme-widgets acme-testimonials"{{ with $bg }} style="background-image: linear-gradient(rgba(0, 40, 88, .55), rgba(0, 40, 88, .55)), url('{{ .RelPermalink }}')"{{ end }}>
+  <div class="container">
+    {{ partial "section-title.html" "Відгуки" }}
+    <div class="grid grid-4">
+      {{ range . }}{{ with site.GetPage . }}{{ partial "testimonial-item.html" . }}{{ end }}{{ end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section id="blog" class="acme-widgets gray-bg">
+  <div class="container">
+    {{ partial "section-title.html" "Новини" }}
+    <div class="grid grid-3">
+      {{ range first ($p.newsCount | default 3) (where site.RegularPages "Section" "news") }}{{ partial "card.html" . }}{{ end }}
+    </div>
+    <p class="section-more"><a class="btn" href="/blog/">Більше</a></p>
+  </div>
+</section>
+
+<section id="contact" class="acme-widgets">
+  <div class="container">
+    {{ partial "section-title.html" "Зв'язатися з нами" }}
+    {{ partial "contacts.html" . }}
+  </div>
+</section>
+{{ end }}

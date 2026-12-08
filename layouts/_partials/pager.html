@@ -1,0 +1,7 @@
+{{- if gt .TotalPages 1 }}
+<nav class="pager" aria-label="Сторінки">
+  {{ with .Prev }}<a href="{{ .URL }}">← Новіші</a>{{ end }}
+  <span>{{ .PageNumber }} / {{ .TotalPages }}</span>
+  {{ with .Next }}<a href="{{ .URL }}">Старіші →</a>{{ end }}
+</nav>
+{{- end }}
