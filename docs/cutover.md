@@ -1,35 +1,34 @@
 # Moving uaschool.sk to GitHub Pages
 
-These steps need your accounts, so only you can do them. The WordPress site stays
-up until step 5, and nothing changes for visitors before then.
+The repository is https://github.com/uaschool-sk/uaschool.sk, owned by the
+`uaschool-sk` organisation. The remaining steps need your accounts, so only you
+can do them. The WordPress site stays up until step 5, and nothing changes for
+visitors before then.
 
-## 1. Create the repository and push
+## 1. Repository and first deploy (done)
 
-1. Create a public repository on GitHub, for example `uaschool.sk`, with no README.
-2. Push this repository:
-
-   ```sh
-   git remote add origin git@github.com:<you>/uaschool.sk.git
-   git push -u origin main
-   ```
-
-3. In the repository, open Settings, then Pages. Under "Build and deployment",
-   set Source to "GitHub Actions".
-4. Open the Actions tab and wait for "Build and deploy" to finish. The site is
-   now at `https://<you>.github.io/uaschool.sk/`. Check it against
-   `docs/url-map.md`.
+1. The public repository `uaschool-sk/uaschool.sk` holds this code, and `main`
+   is pushed.
+2. Pages deploys from GitHub Actions (repository Settings, then Pages, then
+   Source "GitHub Actions").
+3. Every push to `main` runs "Build and deploy". Until the custom domain is
+   set, the site is at https://uaschool-sk.github.io/uaschool.sk/. Check it
+   against `docs/url-map.md`.
 
 ## 2. Verify the domain (protects it from takeover)
 
-1. Open your GitHub profile Settings, then Pages, then "Add a domain".
-2. Enter `uaschool.sk`. GitHub shows a TXT record named
-   `_github-pages-challenge-<you>.uaschool.sk`.
+1. Open the organisation's Pages settings:
+   https://github.com/organizations/uaschool-sk/settings/pages
+2. Press "Add a domain" and enter `uaschool.sk`. GitHub shows a TXT record named
+   `_github-pages-challenge-uaschool-sk.uaschool.sk` and its value.
 3. Add that TXT record at the DNS provider, wait a few minutes, and press Verify.
+   Leave the TXT record in place afterwards.
 
 ## 3. Set up Pages CMS
 
 1. Go to https://app.pagescms.org and sign in with GitHub.
-2. Install the Pages CMS GitHub App and give it access to this repository only.
+2. Install the Pages CMS GitHub App on the `uaschool-sk` organisation. Choose
+   "Only select repositories" and pick `uaschool.sk`.
 3. Open the repository in Pages CMS and check that "Новини" lists 9 posts.
 4. In Settings, then Collaborators, invite editors by email. They sign in with a
    link sent to their email and need no GitHub account.
@@ -55,12 +54,16 @@ reaches visitors within minutes.
    | AAAA | @ | 2606:50c0:8002::153 |
    | AAAA | @ | 2606:50c0:8003::153 |
 
-2. Set `www` as a CNAME to `<you>.github.io.`
+2. Set `www` as a CNAME to `uaschool-sk.github.io.`
 3. Leave the MX records alone, so email at `info@uaschool.sk` keeps working.
-4. In the repository Settings, then Pages, enter `uaschool.sk` as the custom
-   domain and save. When the DNS check passes, tick "Enforce HTTPS". The
-   certificate can take up to an hour.
-5. Re-run the "Build and deploy" workflow so links use `https://uaschool.sk/`.
+4. Open https://github.com/uaschool-sk/uaschool.sk/settings/pages, enter
+   `uaschool.sk` as the custom domain and save. When the DNS check passes, tick
+   "Enforce HTTPS". The certificate can take up to an hour.
+5. Re-run the "Build and deploy" workflow so links use `https://uaschool.sk/`:
+
+   ```sh
+   gh workflow run hugo.yaml -R uaschool-sk/uaschool.sk
+   ```
 
 Check the published IP addresses before you change DNS:
 https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
