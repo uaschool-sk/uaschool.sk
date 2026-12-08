@@ -46,6 +46,16 @@
 </section>
 {{- end }}
 
+<section id="blog" class="acme-widgets gray-bg">
+  <div class="container">
+    {{ partial "section-title.html" "Новини" }}
+    <div class="grid grid-3">
+      {{ range first ($p.newsCount | default 3) (where site.RegularPages "Section" "news") }}{{ partial "card.html" . }}{{ end }}
+    </div>
+    <p class="section-more"><a class="btn" href="{{ "blog/" | relURL }}">Більше</a></p>
+  </div>
+</section>
+
 {{- with $p.projects }}
 <section id="projects" class="acme-widgets">
   <div class="container">
@@ -81,16 +91,6 @@
   </div>
 </section>
 {{- end }}
-
-<section id="blog" class="acme-widgets gray-bg">
-  <div class="container">
-    {{ partial "section-title.html" "Новини" }}
-    <div class="grid grid-3">
-      {{ range first ($p.newsCount | default 3) (where site.RegularPages "Section" "news") }}{{ partial "card.html" . }}{{ end }}
-    </div>
-    <p class="section-more"><a class="btn" href="{{ "blog/" | relURL }}">Більше</a></p>
-  </div>
-</section>
 
 <section id="contact" class="acme-widgets">
   <div class="container">

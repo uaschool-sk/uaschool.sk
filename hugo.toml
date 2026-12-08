@@ -79,20 +79,20 @@ disableAliases = false
 
 # Menu on the home page: anchors to its sections.
 [[menus.home]]
+  name = "Новини"
+  url = "/#blog"
+  weight = 1
+[[menus.home]]
   name = "Проєкти"
   url = "/#projects"
-  weight = 1
+  weight = 2
 [[menus.home]]
   name = "Вчителі"
   url = "/#team"
-  weight = 2
+  weight = 3
 [[menus.home]]
   name = "Відгуки"
   url = "/#testimonials"
-  weight = 3
-[[menus.home]]
-  name = "Новини"
-  url = "/#blog"
   weight = 4
 [[menus.home]]
   name = "Галерея"
