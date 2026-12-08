@@ -1,12 +1,12 @@
 {{- /* Loaded only on the home page and on pages with a gallery. */ -}}
 {{- if .Params.gallery }}
-<link rel="stylesheet" href="/photoswipe/photoswipe.css">
+<link rel="stylesheet" href="{{ "photoswipe/photoswipe.css" | relURL }}">
 <script type="module">
-  import PhotoSwipeLightbox from "/photoswipe/photoswipe-lightbox.esm.min.js";
+  import PhotoSwipeLightbox from {{ "photoswipe/photoswipe-lightbox.esm.min.js" | relURL }};
   const lightbox = new PhotoSwipeLightbox({
     gallery: "[data-gallery]",
     children: "a",
-    pswpModule: () => import("/photoswipe/photoswipe.esm.min.js"),
+    pswpModule: () => import({{ "photoswipe/photoswipe.esm.min.js" | relURL }}),
   });
   lightbox.on("uiRegister", () => {
     lightbox.pswp.ui.registerElement({

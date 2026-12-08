@@ -7,14 +7,14 @@
       </div>
       <div class="top-actions">
         {{ partial "socials.html" . }}
-        <a class="read-more" href="/contact/">Зв'язатися</a>
+        <a class="read-more" href="{{ "contact/" | relURL }}">Зв'язатися</a>
       </div>
     </div>
   </div>
   <nav class="navbar" aria-label="Головне меню">
     <div class="container navbar-inner">
       <div class="branding">
-        <p class="site-title"><a href="/" rel="home">{{ site.Title }}</a></p>
+        <p class="site-title"><a href="{{ site.Home.RelPermalink }}" rel="home">{{ site.Title }}</a></p>
         <p class="site-description">{{ site.Params.description }}</p>
       </div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню">

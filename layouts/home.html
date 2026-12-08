@@ -53,7 +53,7 @@
     <div class="grid grid-3">
       {{ range . }}{{ with site.GetPage . }}{{ partial "card.html" . }}{{ end }}{{ end }}
     </div>
-    <p class="section-more"><a class="btn" href="/projects/">Усі проєкти</a></p>
+    <p class="section-more"><a class="btn" href="{{ "projects/" | relURL }}">Усі проєкти</a></p>
   </div>
 </section>
 {{- end }}
@@ -88,7 +88,7 @@
     <div class="grid grid-3">
       {{ range first ($p.newsCount | default 3) (where site.RegularPages "Section" "news") }}{{ partial "card.html" . }}{{ end }}
     </div>
-    <p class="section-more"><a class="btn" href="/blog/">Більше</a></p>
+    <p class="section-more"><a class="btn" href="{{ "blog/" | relURL }}">Більше</a></p>
   </div>
 </section>
 

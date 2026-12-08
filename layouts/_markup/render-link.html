@@ -1,0 +1,7 @@
+{{- /* Markdown links. Root-relative links like /contact/ get the site's base path, so they also work under a subfolder such as github.io/uaschool.sk/. */ -}}
+{{- $u := .Destination -}}
+{{- if and (strings.HasPrefix $u "/") (not (strings.HasPrefix $u "//")) -}}
+  {{- $u = strings.TrimPrefix "/" $u | relURL -}}
+{{- end -}}
+<a href="{{ $u }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}
